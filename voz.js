@@ -137,8 +137,13 @@
 
       window.speechSynthesis.cancel();
 
-      const utterance =
-        new SpeechSynthesisUtterance(String(message));
+const naturalMessage = String(message).replace(
+  /\bJ\.?A\.?R\.?V\.?I\.?S\.?/gi,
+  "Jarvis"
+);
+
+const utterance =
+  new SpeechSynthesisUtterance(naturalMessage);
 
       utterance.lang = "es-CL";
       utterance.rate = this.rate;
